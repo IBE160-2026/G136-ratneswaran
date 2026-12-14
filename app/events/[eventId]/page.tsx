@@ -1,3 +1,4 @@
+import { buttonClass } from "@/components/classes";
 import { Clock, Plus } from "lucide-react";
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
@@ -79,9 +80,7 @@ export default async function EventHomePage({ params, searchParams }: Props) {
         {organizer && !readOnly && !event.cancelled_at && (
           <Link
             href={`${eventPath(eventId)}/tasks#new-task`}
-            className={
-              "bg-primary text-primary-foreground min-h-touch inline-flex items-center gap-1.5 rounded-full px-6"
-            }
+            className={`${buttonClass} inline-flex items-center gap-1.5`}
           >
             <Plus aria-hidden strokeWidth={1.75} className="size-4" />
             {t("home.newTask")}

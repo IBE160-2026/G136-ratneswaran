@@ -618,3 +618,13 @@ Utgangspunktet fikk også én korrigering: issue-teksten var avkortet, så siste
 **Review:** Lint, typesjekk og 18 Playwright-tester for Tasks, Problem, avhengigheter, holder-visning og tilbakemeldinger besto uten endringer i testene. Ingen uavhengig KI-review er kjørt.
 **Min vurdering:** NIL
 **Spor:** branch `feat/12.4-task-page`
+
+## 2026-12-14 — Story 12.5: tidslinjekontroller, mobil og gjestesider
+
+**Prompt:** «Kjør viseull polering», Story 12.5 fra epics.md.
+**KI foreslo:** Segmentert valg mellom svømmebaner og liste, knappestil på *Ny oppgave* og *Hopp til i dag*, felles kortflate på Team, tidslinje, arrangementskort, RSVP og feilkort, og sentrerte gjestesider.
+**Feil funnet og rettet:** Story 12.2 hentet knappeklassene fra en `"use client"`-modul inn i serverkomponenten for forsiden, så knappene fikk ikke stil. Testene fanget det ikke. Klassene ligger nå i `src/components/classes.ts`.
+**Valg som må forklares:** `Tabs`, `Select`, `Switch`, `Separator` og `Avatar` fra Story 12.1 er fortsatt ikke lagt til; segmentene og nedtrekkslisten bruker lenker og native `select`. Guests-radene og invitasjonssidene er ikke gjennomgått visuelt mot DESIGN.md.
+**Review:** Lint, typesjekk, Vitest (519) og Playwright. Ingen uavhengig KI-review er kjørt.
+**Min vurdering:** NIL
+**Spor:** branch `feat/12.5-timeline-controls-phone-and-guest-screens`

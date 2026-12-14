@@ -1,3 +1,4 @@
+import { cardClass } from "@/components/ui/card";
 import { getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { roleKeys } from "@/modules/events/roles";
@@ -37,7 +38,7 @@ export async function HolderTeam({
           const members = membersResult.data.filter((m) => m.role_id === role.id);
           const lead = members.find((m) => m.is_lead);
           return (
-            <li key={role.id} className="bg-card flex flex-col gap-1 rounded-md border p-4">
+            <li key={role.id} className={`${cardClass} flex flex-col gap-1`}>
               <h2 className="text-headline">{t(`roles.${role.key}.name`)}</h2>
               <p className="text-subhead text-muted-foreground">
                 {lead ? t("team.lead.current", { name: lead.name }) : t("team.lead.none")}

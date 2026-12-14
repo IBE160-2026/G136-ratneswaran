@@ -1,5 +1,6 @@
 "use client";
 
+import { cardClass } from "@/components/ui/card";
 import { useId, useOptimistic, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { setRoleActive } from "@/modules/events/actions";
@@ -41,7 +42,7 @@ export function RoleSwitch({
     });
   };
   return (
-    <div className="bg-card flex flex-col gap-1 rounded-md border p-4">
+    <div className={`${cardClass} flex flex-col gap-1`}>
       <label className="min-h-touch flex cursor-pointer items-center gap-3">
         <input
           type="checkbox"

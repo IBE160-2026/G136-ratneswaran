@@ -1,3 +1,4 @@
+import { cardClass } from "@/components/ui/card";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { createClient, getClaims } from "@/lib/supabase/server";
@@ -109,7 +110,7 @@ export default async function TeamPage({ params }: Props) {
           {t("team.people.title")}
         </h2>
         {!readOnly && (
-          <div className="bg-card flex flex-col gap-3 rounded-md border p-4">
+          <div className={`${cardClass} flex flex-col gap-3`}>
             <h3 className="font-semibold">{t("team.invite.title")}</h3>
             {activeRoles.length > 0 ? (
               <InviteForm eventId={eventId} roles={activeRoles} />
