@@ -1,5 +1,6 @@
 "use client";
 
+import { cardClass } from "@/components/ui/card";
 import { ArrowLeft, CircleAlert, Link2 } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -116,7 +117,7 @@ export function TaskDetail({
     });
 
   return (
-    <div className="flex max-w-2xl flex-col gap-6 py-12 pb-28 md:pb-12">
+    <div className="gap-section-gap flex max-w-2xl flex-col py-8 pb-28 md:pb-8">
       <Link
         href={`${eventPath(eventId)}/tasks`}
         className="min-h-touch text-primary inline-flex items-center gap-2"
@@ -170,7 +171,7 @@ export function TaskDetail({
         />
       ) : (
         <>
-          <dl className="bg-card grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 rounded-md border p-4">
+          <dl className={`${cardClass} grid grid-cols-[auto_1fr] gap-x-6 gap-y-3`}>
             <dt className="text-muted-foreground">{t("detail.role")}</dt>
             <dd>{roleName}</dd>
             <dt className="text-muted-foreground">{t("detail.deadline")}</dt>
@@ -202,7 +203,10 @@ export function TaskDetail({
             <dt className="text-muted-foreground">{t("detail.status")}</dt>
             <dd>{t(`status.${task.status}`)}</dd>
           </dl>
-          <section aria-labelledby="task-description" className="flex flex-col gap-1">
+          <section
+            aria-labelledby="task-description"
+            className={`${cardClass} flex flex-col gap-1`}
+          >
             <h2 id="task-description" className="text-headline">
               {t("detail.description")}
             </h2>
@@ -214,6 +218,14 @@ export function TaskDetail({
               {task.description ?? t("detail.noDescription")}
             </p>
           </section>
+          {canSetStatus && (
+            <StatusControl
+              eventId={eventId}
+              taskId={task.id}
+              status={task.status as HistoryEntry["toStatus"]}
+              updatedAt={task.updated_at}
+            />
+          )}
           <ProblemPanel eventId={eventId} taskId={task.id} {...problem} />
           {canDelegate && (
             <DelegatePanel
@@ -221,14 +233,6 @@ export function TaskDetail({
               taskId={task.id}
               updatedAt={task.updated_at}
               candidates={candidates}
-            />
-          )}
-          {canSetStatus && (
-            <StatusControl
-              eventId={eventId}
-              taskId={task.id}
-              status={task.status as HistoryEntry["toStatus"]}
-              updatedAt={task.updated_at}
             />
           )}
           <StatusHistory eventId={eventId} entries={history} />

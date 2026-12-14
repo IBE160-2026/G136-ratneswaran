@@ -1,5 +1,6 @@
 "use client";
 
+import { cardClass } from "@/components/ui/card";
 import { Lock } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -132,10 +133,7 @@ export function SubtasksCard({
 }) {
   const t = useTranslations("tasks");
   return (
-    <section
-      aria-labelledby="subtasks"
-      className="bg-card flex flex-col gap-3 rounded-md border p-4"
-    >
+    <section aria-labelledby="subtasks" className={`${cardClass} flex flex-col gap-3`}>
       <h2 id="subtasks" className="text-headline">
         {t("subtasks.title")}
       </h2>
@@ -224,10 +222,7 @@ export function DependsOnCard({
       else errorToast(tr(result.error.message));
     });
   return (
-    <section
-      aria-labelledby="depends-on"
-      className="bg-card flex flex-col gap-3 rounded-md border p-4"
-    >
+    <section aria-labelledby="depends-on" className={`${cardClass} flex flex-col gap-3`}>
       <h2 id="depends-on" className="text-headline">
         {t("dependsOn.title")}
       </h2>

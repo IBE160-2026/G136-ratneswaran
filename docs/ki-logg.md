@@ -609,3 +609,12 @@ Utgangspunktet fikk også én korrigering: issue-teksten var avkortet, så siste
 **Review:** Vitest (519) og hele Playwright-suiten (157). 8 tester feilet ved parallell kjøring og besto alle med én arbeider. Ingen uavhengig KI-review er kjørt.
 **Min vurdering:** NIL
 **Spor:** branch `feat/12.3-dashboard-redesign`
+
+## 2026-12-14 — Story 12.4: Task-siden
+
+**Prompt:** «Kjør viseull polering», Story 12.4 fra epics.md.
+**KI foreslo:** Hver del av Task-siden på eget kort, med statuskontrollen over Problem, Delegering og historikk, og toasts løftet over den faste handlingslinjen på mobil.
+**Valg som må forklares:** Handlingslinjen har fortsatt *Edit* og *Dismiss*. DESIGN.md nevner *Mark done*, *Delegate* og *Report a problem* der; det ville flyttet handlinger mellom komponenter og er ikke gjort.
+**Review:** Lint, typesjekk og 18 Playwright-tester for Tasks, Problem, avhengigheter, holder-visning og tilbakemeldinger besto uten endringer i testene. Ingen uavhengig KI-review er kjørt.
+**Min vurdering:** NIL
+**Spor:** branch `feat/12.4-task-page`

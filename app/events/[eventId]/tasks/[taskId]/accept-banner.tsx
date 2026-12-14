@@ -42,7 +42,7 @@ export function AcceptBanner({
   return (
     <section
       aria-labelledby="accept-title"
-      className="bg-card flex flex-col gap-3 rounded-md border p-4"
+      className="bg-primary-soft p-card-pad flex flex-col gap-3 rounded-md"
     >
       <h2 id="accept-title" className="text-headline">
         {t("title")}

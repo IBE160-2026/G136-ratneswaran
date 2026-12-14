@@ -1,5 +1,6 @@
 "use client";
 
+import { cardClass } from "@/components/ui/card";
 import { Dialog } from "@base-ui/react/dialog";
 import { useRouter } from "next/navigation";
 import { useTranslations, useFormatter } from "next-intl";
@@ -77,7 +78,7 @@ export function StatusControl({
     });
 
   return (
-    <section aria-labelledby="status-control" className="flex flex-col gap-3">
+    <section aria-labelledby="status-control" className={`${cardClass} flex flex-col gap-3`}>
       <h2 id="status-control" className="text-headline">
         {t("detail.statusControl.legend")}
       </h2>
@@ -201,7 +202,7 @@ export function StatusHistory({
   const t = useTranslations("tasks");
   const format = useFormatter();
   return (
-    <section aria-labelledby="status-history" className="flex flex-col gap-2">
+    <section aria-labelledby="status-history" className={`${cardClass} flex flex-col gap-2`}>
       <h2 id="status-history" className="text-headline">
         {t("detail.history.title")}
       </h2>

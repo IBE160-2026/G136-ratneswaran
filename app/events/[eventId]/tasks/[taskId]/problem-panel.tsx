@@ -1,5 +1,6 @@
 "use client";
 
+import { cardClass } from "@/components/ui/card";
 import { Dialog } from "@base-ui/react/dialog";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -52,7 +53,7 @@ export function ProblemPanel({
 
   if (!resolving && !canAct) return null;
   return (
-    <section aria-labelledby="problem-title" className="flex flex-col gap-2">
+    <section aria-labelledby="problem-title" className={`${cardClass} flex flex-col gap-2`}>
       <h2 id="problem-title" className="text-headline">
         {t("title")}
       </h2>
