@@ -79,7 +79,7 @@
 - [ ] 2026-11-12 [story-4-8](977-2026-11-12-10-47-55-story-4-8-problem-flag.md) — «Couldn't save right now» på resolve sett én gang uten forklart årsak (trolig hengt dev-server)
 - [ ] 2026-11-12 [story-4-8](977-2026-11-12-10-47-55-story-4-8-problem-flag.md) — «Min vurdering» i `docs/ki-logg.md` for 4.8 og eventuelt refleksjonsnotat gjenstår
 - [ ] 2026-11-12 [story-4-8](977-2026-11-12-10-47-55-story-4-8-problem-flag.md) — push og PR gjenstår
-- [ ] 2026-12-14 [epic-12](976-2026-12-14-19-00-00-epic-12-visuell-polering.md) — push, issues og PR-er for Story 12.1–12.5
+- [x] 2026-12-14 [epic-12](976-2026-12-14-19-00-00-epic-12-visuell-polering.md) — push, issues og PR-er for Story 12.1–12.5 (løst 2026-12-14)
 - [ ] 2026-12-14 [epic-12](976-2026-12-14-19-00-00-epic-12-visuell-polering.md) — Select/Tabs/Switch/Separator/Avatar fra 12.1 ikke lagt til
 - [ ] 2026-12-14 [epic-12](976-2026-12-14-19-00-00-epic-12-visuell-polering.md) — Task-sidens handlingslinje avviker fra DESIGN.md
 - [ ] 2026-12-14 [epic-12](976-2026-12-14-19-00-00-epic-12-visuell-polering.md) — ingen uavhengig review av Epic 12; Guests-rader og invitasjonssider ikke sett mot DESIGN.md
