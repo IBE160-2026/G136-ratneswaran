@@ -173,7 +173,7 @@ development_status:
   12-2-app-frame-auth-and-home: review
   12-3-dashboard-redesign: review
   12-4-task-page: review
-  12-5-timeline-controls-phone-and-guest-screens: backlog
+  12-5-timeline-controls-phone-and-guest-screens: review
   epic-12-retrospective: optional
 action_items:
   - id: "epic-1-retro-item-1-make-githooks-test-sh-independent-of-the"

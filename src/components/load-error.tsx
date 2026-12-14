@@ -1,11 +1,12 @@
 "use client";
 
+import { cardClass } from "@/components/ui/card";
 import { useTranslations } from "next-intl";
 
 export function LoadError({ onRetry }: { onRetry: () => void }) {
   const t = useTranslations("feedback");
   return (
-    <div role="alert" className="bg-card flex flex-col items-start gap-3 rounded-lg border p-4">
+    <div role="alert" className={`${cardClass} flex flex-col items-start gap-3`}>
       <p>{t("loadFailed")}</p>
       <button
         type="button"

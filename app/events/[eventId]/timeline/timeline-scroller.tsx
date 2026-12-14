@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/button";
+import { buttonClass } from "@/components/classes";
 import { ROLE_COLUMN } from "@/modules/tasks/timeline-layout";
 
 const FADE = "pointer-events-none absolute inset-y-0 z-20 w-12 from-card to-transparent";
@@ -50,11 +50,11 @@ export function TimelineScroller({
   return (
     <div className="flex flex-col gap-3">
       <div>
-        <Button type="button" variant="outline" onClick={jump}>
+        <button type="button" className={buttonClass} onClick={jump}>
           {t("jumpToToday")}
-        </Button>
+        </button>
       </div>
-      <div className="bg-card relative overflow-hidden rounded-md border">
+      <div className="bg-card shadow-card relative overflow-hidden rounded-md border-[1.5px] dark:shadow-none lg:rounded-lg">
         <div
           ref={ref}
           role="region"

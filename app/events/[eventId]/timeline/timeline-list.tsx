@@ -1,3 +1,4 @@
+import { cardClass } from "@/components/ui/card";
 import { Lock } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -73,7 +74,7 @@ export function TimelineList({ eventId, timeline }: { eventId: string; timeline:
       {timeline.lanes.map((lane) => {
         const name = t(`events.roles.${lane.key}.name`);
         return (
-          <section key={lane.roleId} className="bg-card flex flex-col gap-2 rounded-md border p-4">
+          <section key={lane.roleId} className={`${cardClass} flex flex-col gap-2`}>
             <h2 className="text-headline">{name}</h2>
             <p className="text-subhead text-muted-foreground break-words">
               {lane.lead

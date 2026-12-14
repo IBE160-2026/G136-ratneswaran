@@ -1,7 +1,7 @@
 import { Calendar } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { buttonClass, secondaryClass } from "@/components/form";
+import { buttonClass, secondaryClass } from "@/components/classes";
 import { getClaims } from "@/lib/supabase/server";
 
 export async function generateMetadata() {

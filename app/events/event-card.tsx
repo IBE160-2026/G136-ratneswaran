@@ -1,3 +1,4 @@
+import { cardClass } from "@/components/ui/card";
 import { CircleAlert } from "lucide-react";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
@@ -40,7 +41,7 @@ export function EventCard({
     <Link
       href={roleLabels ? eventPath(card.id) : card.href}
       aria-label={live ? name : undefined}
-      className="bg-card flex h-full min-h-24 items-start gap-3 rounded-md border-[1.5px] p-4"
+      className={`${cardClass} flex h-full min-h-24 items-start gap-3`}
     >
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="text-headline font-semibold break-words">

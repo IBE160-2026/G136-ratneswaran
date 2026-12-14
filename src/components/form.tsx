@@ -1,11 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { buttonClass, inputClass, secondaryClass } from "./classes";
 
-export const inputClass =
-  "min-h-touch border-input bg-background w-full rounded-lg border px-3 aria-[invalid=true]:border-destructive";
-export const buttonClass = "bg-primary text-primary-foreground min-h-touch rounded-full px-6";
-export const secondaryClass = "min-h-touch border-input rounded-full border px-4";
+export { buttonClass, inputClass, secondaryClass };
 
 /** Alert for a failure with no field to blame. */
 export function Failure({

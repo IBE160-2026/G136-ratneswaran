@@ -22,7 +22,7 @@ export function Deleted({ already = false }: { already?: boolean }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
   return (
-    <div className="flex max-w-md flex-col gap-4 py-12">
+    <div className="mx-auto flex w-full max-w-md flex-col gap-4 py-12">
       <h1 ref={heading} tabIndex={-1} className="text-large-title break-words">
         {t(already ? "already" : "done")}
       </h1>

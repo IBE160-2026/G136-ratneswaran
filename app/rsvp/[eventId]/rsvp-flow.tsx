@@ -1,5 +1,6 @@
 "use client";
 
+import { cardClass } from "@/components/ui/card";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -69,7 +70,7 @@ export function RsvpFlow({
   }, [step, editing, answered]);
 
   const shell = (children: React.ReactNode) => (
-    <div className="flex max-w-md flex-col gap-4 py-12">{children}</div>
+    <div className="mx-auto flex w-full max-w-md flex-col gap-4 py-12">{children}</div>
   );
 
   if (gone) return <Deleted already={gone === "already"} />;
@@ -89,7 +90,7 @@ export function RsvpFlow({
         {answered && (
           <section
             aria-labelledby="rsvp-summary"
-            className="bg-card flex flex-col items-start gap-1 rounded-lg border p-4"
+            className={`${cardClass} flex flex-col items-start gap-1`}
           >
             <h2 id="rsvp-summary" className="text-headline">
               {t("summary.title")}

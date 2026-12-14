@@ -1,3 +1,4 @@
+import { secondaryClass } from "@/components/classes";
 import { Lock } from "lucide-react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
@@ -215,15 +216,18 @@ export function TimelineView({
   const obsolete = includeObsolete ? "1" : null;
   // Without a view param both views render and CSS picks one at 768px.
   const toggle = (current: "list" | "lanes", cls: string) => (
-    <nav aria-label={t("timeline.viewLabel")} className={cn("gap-4", cls)}>
+    <nav
+      aria-label={t("timeline.viewLabel")}
+      className={cn("border-input gap-1 self-start rounded-full border p-0.5", cls)}
+    >
       {(["lanes", "list"] as const).map((v) => (
         <Link
           key={v}
           href={q({ view: v, obsolete })}
           aria-current={current === v ? "true" : undefined}
           className={cn(
-            "min-h-touch min-w-touch flex items-center justify-center underline",
-            current === v ? "font-semibold" : "text-primary",
+            "min-h-touch min-w-touch flex items-center justify-center rounded-full px-4",
+            current === v ? "bg-primary text-primary-foreground font-semibold" : "text-primary",
           )}
         >
           {t(v === "list" ? "timeline.viewList" : "timeline.viewLanes")}
@@ -241,7 +245,7 @@ export function TimelineView({
         {!readOnly && canCreate && (
           <Link
             href={`${eventPath(eventId)}/tasks`}
-            className="text-primary min-h-touch flex items-center underline"
+            className={`${secondaryClass} flex items-center`}
           >
             {t("timeline.newTask")}
           </Link>
