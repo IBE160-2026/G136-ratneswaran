@@ -105,3 +105,12 @@ Løpende notater om valg og avveininger, til refleksjonsrapporten (30 %). Én op
 - Regelen står ett sted og testes ett sted. Tilgangssjekken kjører før triggeren, så en bruker uten tilgang får fortsatt `42501`.
 
 **Avveining:** Triggeren stopper også senere systemjobber, som oppryddingen i Epic 7. De må få et eget unntak når de bygges. Regelen er dessuten mindre synlig enn en linje i hver funksjon.
+
+## 2026-12-14 — Epic 11: produksjonssetting kuttet
+
+**Valg:** Story 11.1–11.4 (Vercel og produksjonsmiljø, deploy fra CI, backup og demodata i produksjon) kuttes fra innleveringen. Appen leveres for lokal kjøring.
+
+**Hvorfor:**
+- Arbeidet som krevdes før fristen ble vurdert som for stort i forhold til hvor relevant det var.
+
+**Avveining:** Suksesskriteriet SM-1 krever en deployet app og er dermed ikke nådd. En leser uten Docker får ikke prøvd appen.

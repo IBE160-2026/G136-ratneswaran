@@ -417,6 +417,7 @@ Risk-triage history for the Core/Target boundary lives in `review-feasibility.md
 
 **Primary**
 - **SM-1**: A deployed, working web application runs the flagship scenario (40th birthday, 80 guests: venue, dinner, speeches, quiz, DJ) end to end across all three personas by 2026-12-20. Validates FR-1, FR-4, FR-6, FR-7, FR-15, FR-19, FR-22.
+  - *2026-12-14:* not met as written. Production deployment is cut (`sprint-change-proposal-2026-12-14.md`); the scenario runs locally.
 - **SM-2**: RBAC holds under test — zero observed instances of a user acting outside their Role's granted access. Validates FR-2.
 
 **Secondary**

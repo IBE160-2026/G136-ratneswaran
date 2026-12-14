@@ -34,6 +34,7 @@ Kjør `supabase db reset` og `pnpm dev` først.
 | [ ]           | Personlig gjestelenke åpnet i Safari og i en innebygd nettleser, for eksempel fra en meldingsapp (Epic 7)                     |          |
 | [ ]           | UJ-1 til UJ-3 gått gjennom for hånd: arrangør, rolleinnehaver og gjest                                                        |          |
 | [ ]           | SM-3 og NFR12 med en førstegangsbruker, etter [flagship-manual-check.md](flagship-manual-check.md)                            |          |
+| [ ]           | Sluttsjekk lokalt (Story 11.7): CI grønn på `main` og UJ-1 til UJ-3 gått gjennom etter siste merge                          |          |
 | [ ]           | README fulgt fra ren klon på en maskin uten eksisterende Docker-bilder (Story 11.5)                                           |          |
 
 ## Ikke aktuelt: ikke bygget
@@ -44,7 +45,7 @@ Kjør `supabase db reset` og `pnpm dev` først.
 | Landingssiden på ekte mobil (Epic 9)                               | Epic 9 er ikke bygget                    |
 | Push og e-post med produksjonsoppsett (Epic 10)                    | Epic 10 og produksjon er ikke bygget     |
 | Automatisk sletting observert på et testarrangement (Epic 7)       | Story 7.9 er ikke bygget                 |
-| Produksjonssjekker, backup og keep-alive (Story 11.1–11.4, 11.7)   | Appen er ikke satt i produksjon          |
+| Produksjonssjekker, backup og keep-alive (Story 11.1–11.4) | Kuttet 2026-12-14 ([forslag](../_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-14.md)) |
 
 ## Feil funnet og rettet under testing
 
