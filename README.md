@@ -108,7 +108,7 @@ Story 11.1–11.4 (produksjonsmiljø på Vercel og Supabase, deploy fra CI, back
 
 ## Sjekker og tester
 
-Alle kjører mot lokal Supabase. Stopp `pnpm dev` før Playwright.
+Alle kjører mot lokal Supabase. Stopp `pnpm dev` før Playwright. Noen nettlesertester kan feile under last; kjør da `pnpm test:e2e --workers=1`.
 
 ```bash
 pnpm lint && pnpm format:check   # ESLint og Prettier

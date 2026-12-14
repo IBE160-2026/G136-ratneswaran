@@ -34,7 +34,6 @@ Kjør `supabase db reset` og `pnpm dev` først.
 | [ ]           | Personlig gjestelenke åpnet i Safari og i en innebygd nettleser, for eksempel fra en meldingsapp (Epic 7)                     |          |
 | [ ]           | UJ-1 til UJ-3 gått gjennom for hånd: arrangør, rolleinnehaver og gjest                                                        |          |
 | [ ]           | SM-3 og NFR12 med en førstegangsbruker, etter [flagship-manual-check.md](flagship-manual-check.md)                            |          |
-| [ ]           | Sluttsjekk lokalt (Story 11.7): CI grønn på `main` og UJ-1 til UJ-3 gått gjennom etter siste merge                          |          |
 | [ ]           | README fulgt fra ren klon på en maskin uten eksisterende Docker-bilder (Story 11.5)                                           |          |
 
 ## Ikke aktuelt: ikke bygget
@@ -76,3 +75,18 @@ Alle punktene som skulle til `bmad-correct-course` ble avgjort i [sprint-change-
 
 - Ny bekreftelse og utlogging av økter ved bytte av passord eller e-post (retro Epic 1).
 - Synlighet på tvers av roller for en eid oppgave på tidslinjen (retro Epic 5).
+
+## Sluttsjekk (Story 11.7)
+
+Utført av KI 2026-12-14 mot lokal Supabase, uten produksjon (se endringsforslaget over). Kjørt på `plan/drop-production`, som bare skiller seg fra `main` i dokumentasjon.
+
+| Sjekk                                                                                                   | Resultat                                                                  |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| CI på `main` (commit 203f8ba)                                                                           | Grønn                                                                     |
+| ESLint, pgTAP (1261) og Vitest (519)                                                                    | OK                                                                        |
+| Playwright, parallelt                                                                                   | 147 av 157; de 10 som feilet, besto alle med `--workers=1` (ustabile under last) |
+| Arrangør oppretter og delegerer en oppgave; rolleinnehaver godtar og fullfører; arrangør ser endringen   | OK                                                                        |
+| Gjest svarer ja via personlig lenke; arrangørens antall «kommer» øker                                   | OK                                                                        |
+| Lenkene i README og testplanen                                                                          | OK                                                                        |
+
+Funnet, ikke rettet: etter RSVP står det «We'll send the details closer to the day», men appen sender ingen e-post.

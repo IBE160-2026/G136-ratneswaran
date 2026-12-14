@@ -647,3 +647,12 @@ Utgangspunktet fikk også én korrigering: issue-teksten var avkortet, så siste
 **Review:** 320 px og feil input kjørt i Chromium mot lokal Supabase; ingen feil funnet. Ingen uavhengig KI-review er kjørt.
 **Min vurdering:** NIL
 **Spor:** branch `feat/11.6-manual-test-plan`
+
+## 2026-12-14 — Story 11.7: lokal sluttsjekk
+
+**Prompt:** «ikke ennå. ta unna resten av 11.7 i samme slengen»
+**KI foreslo:** CI på `main`, alle testsuitene, de tre brukerreisene i nettleser og lenkesjekk, ført nederst i testplanen.
+**Feil funnet:** 10 av 157 Playwright-tester feilet parallelt og besto med én arbeider. RSVP-bekreftelsen lover å sende detaljer, men appen sender ingen e-post (ikke rettet).
+**Review:** Sjekken er utført av KI; ingen manuell gjennomgang av eier og ingen uavhengig KI-review.
+**Min vurdering:** NIL
+**Spor:** branch `plan/drop-production`
