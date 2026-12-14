@@ -628,3 +628,13 @@ Utgangspunktet fikk også én korrigering: issue-teksten var avkortet, så siste
 **Review:** Lint, typesjekk, Vitest (519) og Playwright. Ingen uavhengig KI-review er kjørt.
 **Min vurdering:** NIL
 **Spor:** branch `feat/12.5-timeline-controls-phone-and-guest-screens`
+
+## 2026-12-14 — Story 11.5: README for en fremmed
+
+**Prompt:** «Forutsett at sensor har Node 24, pnpm, Docker Desktop og Supabase CLI men list disse opp som krav. Videre, oppgi demobrukerene med passord i Readme sånn at sensor kan se det fra eksisterende perspektiver»
+**KI foreslo:** Kravtabell, demobrukere med hva hver av dem ser, gjestens vei inn med personlig lenke, skjermbilder, *Levert mot planlagt*, mappeoversikt og lenker.
+**Feil funnet og rettet:** Gamle README ba leseren registrere en ny bruker og sa at KI kjører på fixtures. Demobrukerne fantes allerede, og appen har ingen KI-funksjon.
+**Valg som må forklares:** Ingen lenke til produksjon og ingen skjermbilde av landingssiden, fordi Story 11.1 og Epic 9 ikke er bygget. Akseptkriteriene for de to punktene er ikke oppfylt.
+**Review:** Innlogging for alle fem demobrukerne og gjestelenken er kjørt mot lokal Supabase. Ingen uavhengig KI-review er kjørt.
+**Min vurdering:** NIL
+**Spor:** branch `feat/11.5-readme-for-a-stranger`
