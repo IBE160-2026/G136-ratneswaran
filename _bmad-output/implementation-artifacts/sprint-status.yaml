@@ -157,12 +157,12 @@ development_status:
   10-9-notifications-and-announcements-flow-check: backlog
   epic-10-retrospective: optional
 
-  epic-11: backlog
+  epic-11: in-progress
   11-1-production-environment-and-secrets: backlog
   11-2-ci-deploy-pipeline-to-production: backlog
   11-3-backup-routine-and-demo-project-keep-alive: backlog
   11-4-flagship-scenario-in-production: backlog
-  11-5-readme-for-a-stranger: backlog
+  11-5-readme-for-a-stranger: review
   11-6-manual-test-plan-and-the-shipped-vs-planned-record: backlog
   11-7-launch-check: backlog
   epic-11-retrospective: optional
