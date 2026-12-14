@@ -581,3 +581,12 @@ Utgangspunktet fikk også én korrigering: issue-teksten var avkortet, så siste
 **Review:** Fire uavhengige reviewere ga 28 funn (0 høy, 0 medium, 27 lave, 1 falsk). Rettet i 5 rettelser: to samtidige meldinger gir nå det stille gjentaket i stedet for en feil (`on conflict do nothing`), dialogen rydder det skrevne notatet når den lukkes, notatutdraget er én linje og kuttes på tegn, `resolveProblem` har test for feilmapping og at notatet ikke havner i loggen, og pgTAP har avslag for anon og skrivebeskyttet Event på resolve. Avvist blant annet at et gjentatt kall forkaster det nye notatet (historien sier at det eksisterende returneres), at resolve ikke varsler (historien ber bare om `problem_reported`) og at flagget blir stående på en dismisset Task. Verifiseringen fant dessuten en flagship-test jeg måtte rette selv: Venue-holderen leder Venue og ser derfor det seedede problemet i *Needs you* (to rader, ikke én). Triage står i spec-en.
 **Min vurdering:** NIL
 **Spor:** branch `feat/4.8-problem-flag`
+
+## 2026-12-14 — Story 12.1: felles komponenter og kort
+
+**Prompt:** «Kjør viseull polering», Epic 12 bygget direkte i hovedøkten med epics.md og DESIGN.md som kilde.
+**KI foreslo:** `Card` (hårfin kant, skygge bare i lys modus), `SectionCard` (seksjonsetikett, antall, lenke) og tettere `TaskRow` med statusord til høyre. *Needs you*, *At risk*, *On track*, Tasks og My tasks bruker de samme delene.
+**Valg som må forklares:** `Select`, `Tabs`, `Switch`, `Separator` og `Avatar` fra akseptkriteriet er ikke lagt til før en skjerm faktisk bruker dem, for å unngå ubrukte filer. DOM-rekkefølgen i raden er uendret (status, tittel), bare den visuelle rekkefølgen er byttet.
+**Review:** Lint, typesjekk, Vitest og 31 Playwright-tester for Dashboard, Tasks og flaggskip besto uten endringer i testene. Ingen uavhengig KI-review er kjørt.
+**Min vurdering:** NIL
+**Spor:** branch `feat/12.1-shared-components-and-the-card`

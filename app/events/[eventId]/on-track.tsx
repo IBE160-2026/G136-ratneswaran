@@ -1,6 +1,7 @@
 import { Lock } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { SectionCard } from "@/components/section-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/lib/supabase/server";
 import { eventPath } from "@/modules/events/list";
@@ -55,20 +56,17 @@ export async function OnTrack({
   const byId = new Map(roles.map((r) => [r.id, r]));
   const base = eventPath(event.id);
   return (
-    <section aria-labelledby="on-track" className="flex max-w-2xl flex-col gap-2">
-      <h2 id="on-track" className="text-title">
-        {t("dashboard.onTrack")}
-      </h2>
+    <SectionCard id="on-track" title={t("dashboard.onTrack")} className="max-w-2xl">
       {summaries.length === 0 && (
         <p className="text-muted-foreground">{t("dashboard.onTrackEmpty")}</p>
       )}
-      <ul className="flex flex-col gap-2">
+      <ul className="divide-border flex flex-col divide-y">
         {summaries.map((s) => {
           const role = byId.get(s.roleId)!;
           const mine = members.filter((m) => m.role_id === s.roleId);
           const lead = mine.find((m) => m.is_lead);
           return (
-            <li key={s.roleId} className="bg-card flex flex-col gap-1 rounded-md border p-4">
+            <li key={s.roleId} className="flex flex-col gap-1 py-3">
               <h3 className="text-headline">{role.name}</h3>
               <p className="text-subhead text-muted-foreground">
                 {lead
@@ -150,7 +148,7 @@ export async function OnTrack({
           </Link>
         </p>
       )}
-    </section>
+    </SectionCard>
   );
 }
 

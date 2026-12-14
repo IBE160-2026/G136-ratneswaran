@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { Card } from "@/components/ui/card";
 import { TaskRow, type ListedTask } from "../tasks/task-row";
 
 /** The viewer's own Tasks, or with the toggle on every pending Task they may see. */
@@ -35,11 +36,13 @@ export function MyTasksView({
       {rows.length === 0 ? (
         <p className="text-muted-foreground">{t(showPending ? "emptyPending" : "empty")}</p>
       ) : (
-        <ul role="list" className="divide-border flex flex-col divide-y">
-          {rows.map((task) => (
-            <TaskRow key={task.id} eventId={eventId} task={task} />
-          ))}
-        </ul>
+        <Card>
+          <ul role="list" className="divide-border flex flex-col divide-y">
+            {rows.map((task) => (
+              <TaskRow key={task.id} eventId={eventId} task={task} />
+            ))}
+          </ul>
+        </Card>
       )}
       {!showPending && obsolete.length > 0 && (
         <details>

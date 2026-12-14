@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { SectionCard } from "@/components/section-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { classifyDashboard } from "@/modules/tasks/dashboard";
 import { loadListed } from "./tasks/load-listed";
@@ -19,25 +20,23 @@ export async function AtRisk({
   );
   const rows = new Map(listed.map((x) => [x.row.id, x.row]));
   return (
-    <section aria-labelledby="at-risk" className="flex max-w-2xl flex-col gap-2">
-      <h2 id="at-risk" className="text-title flex items-center gap-2">
-        {t("dashboard.atRisk")}
-        {atRisk.length > 0 && (
-          <span className="bg-badge text-badge-foreground inline-flex items-center rounded-full px-2 text-sm font-semibold">
-            {t("status.atRisk", { count: atRisk.length })}
-          </span>
-        )}
-      </h2>
+    <SectionCard
+      id="at-risk"
+      title={t("dashboard.atRisk")}
+      count={atRisk.length > 0 ? t("status.atRisk", { count: atRisk.length }) : undefined}
+      countClass="border-at-risk text-at-risk-text border"
+      className="max-w-2xl"
+    >
       {atRisk.length === 0 ? (
         <p className="text-muted-foreground">{t("dashboard.atRiskEmpty")}</p>
       ) : (
-        <ul className="flex flex-col gap-1">
+        <ul className="divide-border flex flex-col divide-y">
           {atRisk.map((task) => (
             <TaskRow key={task.id} eventId={event.id} task={rows.get(task.id)!} />
           ))}
         </ul>
       )}
-    </section>
+    </SectionCard>
   );
 }
 

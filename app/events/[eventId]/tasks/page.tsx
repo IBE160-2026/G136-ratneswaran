@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
+import { SectionCard } from "@/components/section-card";
 import { createClient, getClaims } from "@/lib/supabase/server";
 import { eventPath, isDraft, isPast } from "@/modules/events/list";
 import { roleKeys } from "@/modules/events/roles";
@@ -127,35 +128,26 @@ export default async function TasksPage({ params }: Props) {
         <p className="text-muted-foreground">{t("tasks.create.noRoles")}</p>
       )}
       {!readOnly && creatable.length > 0 && (
-        <section
-          aria-labelledby="new-task"
-          className="bg-card flex flex-col gap-3 rounded-md border p-4"
-        >
-          <h2 id="new-task" className="text-headline">
-            {t("tasks.create.title")}
-          </h2>
+        <SectionCard id="new-task" title={t("tasks.create.title")}>
           <TaskForm
             eventId={eventId}
             hasStart={event.starts_at !== null && event.time_zone !== null}
             initial={{ title: "", description: "", kind: "date", deadline: "", daysBefore: "" }}
             mode={{ create: { roles: creatable } }}
           />
-        </section>
+        </SectionCard>
       )}
 
       {live.length === 0 ? (
         <p className="text-muted-foreground">{t("tasks.empty")}</p>
       ) : (
-        <section aria-labelledby="task-count" className="flex flex-col gap-2">
-          <h2 id="task-count" className="text-headline">
-            {t("tasks.count", { count: live.length })}
-          </h2>
+        <SectionCard id="task-count" title={t("tasks.count", { count: live.length })}>
           <ul role="list" className="divide-border flex flex-col divide-y">
             {live.map((task) => (
               <TaskRow key={task.id} eventId={eventId} task={task} />
             ))}
           </ul>
-        </section>
+        </SectionCard>
       )}
 
       {dismissed.length > 0 && (
