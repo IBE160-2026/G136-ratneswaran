@@ -7,7 +7,8 @@ import { useTranslations } from "next-intl";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { AppNav } from "@/components/app-nav";
 
-// Rendered after {children} in main so it follows the page h1 in DOM order; CSS puts it top right.
+// Rendered after {children} in main so it follows the page h1 in DOM order; with no positioned
+// ancestor, CSS puts it at the top right of the page, in the header row.
 export function MobileMenu({
   profileLabel,
   organizedEventIds,

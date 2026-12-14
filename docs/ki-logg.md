@@ -599,3 +599,13 @@ Utgangspunktet fikk også én korrigering: issue-teksten var avkortet, så siste
 **Review:** Lint, typesjekk og 34 Playwright-tester besto uten endringer i testene. Ingen uavhengig KI-review er kjørt.
 **Min vurdering:** NIL
 **Spor:** branch `feat/12.2-app-frame-auth-and-home`
+
+## 2026-12-14 — Story 12.3: nytt Dashboard
+
+**Prompt:** «Kjør viseull polering», Story 12.3 fra epics.md.
+**KI foreslo:** Sidehode med nedtelling i arrangementets tidssone, status-pille og *New task*; nøkkeltall for åpne og forfalte oppgaver og svarte gjester; fremdriftsstolpe per Role; et kort med de fem neste fristene.
+**Feil funnet og rettet:** `tailwind-merge` kjente ikke typografirollene og fjernet `text-large-title` og `text-subhead` ved siden av en tekstfarge, så tallet for forfalte ble lite. Funnet i nettleseren, rettet i `cn` med en egen test. Menyknappen tok bredde fra innholdet på mobil og er flyttet opp i topplinjen.
+**Valg som må forklares:** To «finnes ikke på siden»-sjekker i `e2e/dashboard.spec.ts` er snevret inn til *Needs you*, fordi det nye fristkortet med vilje viser oppgavene. *Waiting for decision*-flisen og beslutningskortet er ikke bygget, siden Story 4.10–4.12 ikke finnes.
+**Review:** Vitest (519) og hele Playwright-suiten (157). 8 tester feilet ved parallell kjøring og besto alle med én arbeider. Ingen uavhengig KI-review er kjørt.
+**Min vurdering:** NIL
+**Spor:** branch `feat/12.3-dashboard-redesign`

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  daysUntil,
   draftPath,
   eventDateFormat,
   groupEvents,
@@ -148,5 +149,15 @@ describe("missingForPublish", () => {
       "ends_at",
       "language",
     ]);
+  });
+});
+
+describe("daysUntil", () => {
+  it("counts calendar days in the Event's time zone, not 24-hour spans", () => {
+    // 23:30 UTC on 1 May is already 2 May in Oslo.
+    const now = new Date("2027-05-01T23:30:00Z");
+    expect(daysUntil("2027-05-03T16:00:00Z", "Europe/Oslo", now)).toBe(1);
+    expect(daysUntil("2027-05-03T16:00:00Z", null, now)).toBe(2);
+    expect(daysUntil("2027-04-30T16:00:00Z", "Europe/Oslo", now)).toBe(-2);
   });
 });

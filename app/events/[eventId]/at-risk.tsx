@@ -25,7 +25,6 @@ export async function AtRisk({
       title={t("dashboard.atRisk")}
       count={atRisk.length > 0 ? t("status.atRisk", { count: atRisk.length }) : undefined}
       countClass="border-at-risk text-at-risk-text border"
-      className="max-w-2xl"
     >
       {atRisk.length === 0 ? (
         <p className="text-muted-foreground">{t("dashboard.atRiskEmpty")}</p>
@@ -42,7 +41,7 @@ export async function AtRisk({
 
 export function AtRiskSkeleton() {
   return (
-    <div className="flex max-w-2xl flex-col gap-2">
+    <div className="flex flex-col gap-2">
       <Skeleton className="h-8 w-40" />
       <Skeleton className="h-14" />
       <Skeleton className="h-14" />

@@ -57,9 +57,20 @@ test("the Organizer sees overdue then stale Tasks under Needs you, and the title
   await expect(needsYou(page).first()).toContainText("Late permit");
   await expect(needsYou(page).first()).toContainText("Overdue 5 days");
   await expect(needsYou(page).last()).toContainText("Stale ask");
-  await expect(page.getByText("Fine task")).toHaveCount(0);
+  await expect(needsYou(page).filter({ hasText: "Fine task" })).toHaveCount(0);
   await expect(page.getByText("Dismissed late")).toHaveCount(0);
   await expect(page.getByText("Inactive role late")).toHaveCount(0);
+  await expect(page.getByText("30 days left")).toBeVisible();
+  await expect(page.getByRole("link", { name: "New task" })).toBeVisible();
+  const tiles = page.getByRole("list", { name: "Key numbers" }).getByRole("listitem");
+  await expect(tiles.nth(0)).toContainText("Open tasks3of 3");
+  await expect(tiles.nth(1)).toContainText("Overdue1Oldest by 5 days");
+  await expect(tiles.nth(2)).toContainText("Guests answered0of 0");
+  await expect(page.getByRole("region", { name: "Next deadlines" }).getByRole("link")).toHaveText([
+    /Late permit/,
+    /Stale ask/,
+    /Fine task/,
+  ]);
   await needsYou(page).first().click();
   await expect(page).toHaveURL(new RegExp(`/events/${id}/tasks/`));
 });
@@ -81,7 +92,7 @@ test("a joined holder stays on the Dashboard and sees only their own Tasks", asy
   await expect(needsYou(page)).toHaveCount(2);
   await expect(needsYou(page).first()).toContainText("My late one");
   await expect(needsYou(page).last()).toContainText("Not yet accepted");
-  await expect(page.getByText("Mate late one")).toHaveCount(0);
+  await expect(needsYou(page).filter({ hasText: "Mate late one" })).toHaveCount(0);
 });
 
 test("a joined lead also sees overdue Tasks of their Role, but not of another Role", async ({

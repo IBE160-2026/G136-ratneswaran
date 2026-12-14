@@ -46,7 +46,18 @@
       "notAnswered": "Ikke svart",
       "headcount": "Antall med følgesvenner",
       "expected": "{count, plural, one {# gjest ventet} other {# gjester ventet}}"
-    }
+    },
+    "tiles": {
+      "label": "Nøkkeltall",
+      "open": "Åpne oppgaver",
+      "ofTotal": "av {total}",
+      "overdue": "Forfalt",
+      "oldest": "{days, plural, =0 {Eldste forfaller i dag} one {Eldste med # dag} other {Eldste med # dager}}",
+      "noneOverdue": "Ingenting er forsinket",
+      "answered": "Gjester har svart"
+    },
+    "next": "Neste frister",
+    "nextEmpty": "Ingen kommende frister."
   },
   "timeline": {
     "surface": "Tidslinje",
@@ -266,7 +277,9 @@
       "surface": "Dashbord",
       "draft": "Utkast",
       "published": "Publisert",
-      "publishedStatus": "Arrangementet er publisert. Gjestene er ikke invitert ennå."
+      "publishedStatus": "Arrangementet er publisert. Gjestene er ikke invitert ennå.",
+      "daysLeft": "{days, plural, =0 {I dag} one {# dag igjen} other {# dager igjen}}",
+      "newTask": "Ny oppgave"
     },
     "team": {
       "surface": "Team og roller",

@@ -46,7 +46,18 @@
       "notAnswered": "Not answered",
       "headcount": "Headcount with plus-ones",
       "expected": "{count, plural, one {# guest expected} other {# guests expected}}"
-    }
+    },
+    "tiles": {
+      "label": "Key numbers",
+      "open": "Open tasks",
+      "ofTotal": "of {total}",
+      "overdue": "Overdue",
+      "oldest": "{days, plural, =0 {Oldest due today} one {Oldest by # day} other {Oldest by # days}}",
+      "noneOverdue": "Nothing is late",
+      "answered": "Guests answered"
+    },
+    "next": "Next deadlines",
+    "nextEmpty": "No upcoming deadlines."
   },
   "timeline": {
     "surface": "Timeline",
@@ -266,7 +277,9 @@
       "surface": "Dashboard",
       "draft": "Draft",
       "published": "Published",
-      "publishedStatus": "Your event is published. Guests aren't invited yet."
+      "publishedStatus": "Your event is published. Guests aren't invited yet.",
+      "daysLeft": "{days, plural, =0 {Today} one {# day left} other {# days left}}",
+      "newTask": "New task"
     },
     "team": {
       "surface": "Team & Roles",

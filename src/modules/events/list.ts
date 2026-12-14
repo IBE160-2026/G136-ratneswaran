@@ -34,6 +34,12 @@ export const isPast = (event: ListedEvent, now: Date) => {
 export const isDraft = (event: Pick<ListedEvent, "published_at" | "cancelled_at">) =>
   event.published_at === null && event.cancelled_at === null;
 
+/** Calendar days from today to the Event's start, both read in its time zone; negative once it has passed. */
+export const daysUntil = (startsAt: string, timeZone: string | null, now: Date) => {
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: timeZone ?? "UTC" });
+  return (Date.parse(day.format(new Date(startsAt))) - Date.parse(day.format(now))) / DAY_MS;
+};
+
 // Undated Events sort last in either direction.
 const byDate = (direction: 1 | -1) => (a: ListedEvent, b: ListedEvent) => {
   if (!a.starts_at || !b.starts_at) return Number(!a.starts_at) - Number(!b.starts_at);
