@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import { getTranslations } from "next-intl/server";
 import { ForgotForm } from "./form";
 
@@ -14,9 +15,11 @@ export default async function ForgotPasswordPage({
   const t = await getTranslations("auth.forgot");
   const { expired } = await searchParams;
   return (
-    <div className="flex max-w-md flex-col gap-4 py-12">
-      <h1 className="text-large-title">{t("title")}</h1>
-      <ForgotForm expired={Boolean(expired)} />
+    <div className="mx-auto w-full max-w-md py-12">
+      <Card className="flex flex-col gap-4">
+        <h1 className="text-large-title">{t("title")}</h1>
+        <ForgotForm expired={Boolean(expired)} />
+      </Card>
     </div>
   );
 }

@@ -98,7 +98,7 @@ export function SignUpForm() {
           })}
         </ul>
       </div>
-      <button type="submit" disabled={pending} className={buttonClass}>
+      <button type="submit" disabled={pending} className={`${buttonClass} w-full`}>
         {t("auth.signUp.submit")}
       </button>
     </form>

@@ -89,7 +89,7 @@ export function LogInForm({ next, email: prefilled = "" }: { next: string; email
           </p>
         )}
       </div>
-      <button type="submit" disabled={pending} className={buttonClass}>
+      <button type="submit" disabled={pending} className={`${buttonClass} w-full`}>
         {t("auth.logIn.submit")}
       </button>
     </form>

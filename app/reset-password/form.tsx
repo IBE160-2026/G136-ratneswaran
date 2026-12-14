@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { updatePassword } from "@/modules/auth/actions";
 import { passwordRules, type PasswordRule } from "@/modules/auth/schemas";
-import { buttonClass } from "@/components/form";
+import { buttonClass, inputClass } from "@/components/form";
 
 export function ResetForm() {
   const t = useTranslations();
@@ -39,7 +39,7 @@ export function ResetForm() {
           onChange={(event) => setPassword(event.target.value)}
           aria-invalid={fieldError ? true : undefined}
           aria-describedby={fieldError ? "password-rules password-error" : "password-rules"}
-          className="min-h-touch border-input bg-background aria-[invalid=true]:border-destructive w-full rounded-lg border px-3"
+          className={inputClass}
         />
         {fieldError && (
           <p id="password-error" className="text-destructive">
@@ -66,7 +66,7 @@ export function ResetForm() {
           })}
         </ul>
       </div>
-      <button type="submit" disabled={pending} className={buttonClass}>
+      <button type="submit" disabled={pending} className={`${buttonClass} w-full`}>
         {t("auth.reset.submit")}
       </button>
     </form>

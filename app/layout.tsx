@@ -62,23 +62,20 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           >
             {t("skipToContent")}
           </a>
-          <header className="px-gutter flex items-center gap-4 py-3">
-            <span className="text-headline">Arrangly</span>
+          <header className="px-gutter flex flex-wrap items-center gap-x-4 border-b py-2">
+            <span className="text-headline min-h-touch inline-flex items-center">Arrangly</span>
             {!claims && (
-              <nav aria-label={t("navLabel")}>
+              <nav
+                aria-label={t("navLabel")}
+                className="ml-auto flex flex-wrap items-center gap-x-4"
+              >
                 <Link href="/" className="text-primary min-h-touch inline-flex items-center">
                   {t("home")}
                 </Link>
-                <Link
-                  href="/login"
-                  className="text-primary min-h-touch ml-4 inline-flex items-center"
-                >
+                <Link href="/login" className="text-primary min-h-touch inline-flex items-center">
                   {t("logIn")}
                 </Link>
-                <Link
-                  href="/signup"
-                  className="text-primary min-h-touch ml-4 inline-flex items-center"
-                >
+                <Link href="/signup" className="text-primary min-h-touch inline-flex items-center">
                   {t("signUp")}
                 </Link>
               </nav>
@@ -89,7 +86,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <ToastHotkey />
           <div className="flex flex-1">
             {claims && (
-              <div className="bg-sidebar w-sidebar hidden shrink-0 lg:block">
+              <div className="bg-sidebar w-sidebar hidden shrink-0 border-r lg:block">
                 <AppNav
                   profileLabel={profileLabel}
                   organizedEventIds={organizedEventIds}
@@ -118,7 +115,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               )}
             </main>
           </div>
-          <footer className="px-gutter py-3">
+          <footer className="px-gutter border-t py-2">
             <Link href="/privacy" className="text-primary min-h-touch inline-flex items-center">
               {t("privacy")}
             </Link>
