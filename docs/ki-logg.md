@@ -638,3 +638,12 @@ Utgangspunktet fikk også én korrigering: issue-teksten var avkortet, så siste
 **Review:** Innlogging for alle fem demobrukerne og gjestelenken er kjørt mot lokal Supabase. Ingen uavhengig KI-review er kjørt.
 **Min vurdering:** NIL
 **Spor:** branch `feat/11.5-readme-for-a-stranger`
+
+## 2026-12-14 — Story 11.6: testplan
+
+**Prompt:** «Ja, skriv den» (testplanen), Story 11.6 fra epics.md.
+**KI foreslo:** `docs/testplan.md` med automatiske tester, nettlesersjekker kjørt av KI, umerkede manuelle sjekker for eier, ikke-aktuelle punkter, funne feil og avklarte planpunkter.
+**Valg som må forklares:** Ingen manuell sjekk er krysset av av KI. Storyen er ikke ferdig før eier har utført og datert dem.
+**Review:** 320 px og feil input kjørt i Chromium mot lokal Supabase; ingen feil funnet. Ingen uavhengig KI-review er kjørt.
+**Min vurdering:** NIL
+**Spor:** branch `feat/11.6-manual-test-plan`

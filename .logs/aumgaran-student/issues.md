@@ -83,6 +83,8 @@
 - [ ] 2026-12-14 [epic-12](976-2026-12-14-19-00-00-epic-12-visuell-polering.md) — Select/Tabs/Switch/Separator/Avatar fra 12.1 ikke lagt til
 - [ ] 2026-12-14 [epic-12](976-2026-12-14-19-00-00-epic-12-visuell-polering.md) — Task-sidens handlingslinje avviker fra DESIGN.md
 - [ ] 2026-12-14 [epic-12](976-2026-12-14-19-00-00-epic-12-visuell-polering.md) — ingen uavhengig review av Epic 12; Guests-rader og invitasjonssider ikke sett mot DESIGN.md
-- [ ] 2026-12-14 [epic-12](976-2026-12-14-19-00-00-epic-12-visuell-polering.md) — «Min vurdering» i ki-logg, README, testplan og refleksjonsnotater gjenstår
+- [x] 2026-12-14 [epic-12](976-2026-12-14-19-00-00-epic-12-visuell-polering.md) — «Min vurdering» i ki-logg, README, testplan og refleksjonsnotater gjenstår (delvis løst 2026-12-14, resten ført under story-11-6)
 - [x] 2026-12-14 [story-11-5](975-2026-12-14-21-02-00-story-11-5-readme.md) — README-grenen mangler push, issue og PR (løst 2026-12-14)
 - [ ] 2026-12-14 [story-11-5](975-2026-12-14-21-02-00-story-11-5-readme.md) — produksjonslenke, skjermbilde av landingsside og dato i docs/testplan.md mangler
+- [ ] 2026-12-14 [story-11-6](974-2026-12-14-21-44-00-story-11-6-testplan.md) — manuelle sjekker i docs/testplan.md, «Min vurdering» i ki-logg og refleksjonsnotater gjenstår
+- [x] 2026-12-14 [story-11-6](974-2026-12-14-21-44-00-story-11-6-testplan.md) — 11.6-grenen mangler push og PR (løst 2026-12-14)
