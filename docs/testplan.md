@@ -44,7 +44,7 @@ Kjør `supabase db reset` og `pnpm dev` først.
 | Landingssiden på ekte mobil (Epic 9)                               | Epic 9 er ikke bygget                    |
 | Push og e-post med produksjonsoppsett (Epic 10)                    | Epic 10 og produksjon er ikke bygget     |
 | Automatisk sletting observert på et testarrangement (Epic 7)       | Story 7.9 er ikke bygget                 |
-| Produksjonssjekker, backup og keep-alive (Story 11.1–11.4, 11.7)   | Appen er ikke satt i produksjon          |
+| Produksjonssjekker, backup og keep-alive (Story 11.1–11.4) | Kuttet 2026-12-14 ([forslag](../_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-14.md)) |
 
 ## Feil funnet og rettet under testing
 
@@ -75,3 +75,18 @@ Alle punktene som skulle til `bmad-correct-course` ble avgjort i [sprint-change-
 
 - Ny bekreftelse og utlogging av økter ved bytte av passord eller e-post (retro Epic 1).
 - Synlighet på tvers av roller for en eid oppgave på tidslinjen (retro Epic 5).
+
+## Sluttsjekk (Story 11.7)
+
+Utført av KI 2026-12-14 mot lokal Supabase, uten produksjon (se endringsforslaget over). Kjørt på `plan/drop-production`, som bare skiller seg fra `main` i dokumentasjon.
+
+| Sjekk                                                                                                   | Resultat                                                                  |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| CI på `main` (commit 203f8ba)                                                                           | Grønn                                                                     |
+| ESLint, pgTAP (1261) og Vitest (519)                                                                    | OK                                                                        |
+| Playwright, parallelt                                                                                   | 147 av 157; de 10 som feilet, besto alle med `--workers=1` (ustabile under last) |
+| Arrangør oppretter og delegerer en oppgave; rolleinnehaver godtar og fullfører; arrangør ser endringen   | OK                                                                        |
+| Gjest svarer ja via personlig lenke; arrangørens antall «kommer» øker                                   | OK                                                                        |
+| Lenkene i README og testplanen                                                                          | OK                                                                        |
+
+Funnet, ikke rettet: etter RSVP står det «We'll send the details closer to the day», men appen sender ingen e-post.

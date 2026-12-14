@@ -311,7 +311,7 @@ Set by `sprint-change-proposal-2026-10-12.md`. Feature freeze: **2026-12-15**. T
 | 9 Landing page and Run of Show | — | T4 |
 | 10 Announcements and channels | — | T3 |
 | 12 Visual polish and Dashboard redesign | 12.1–12.3; 12.4–12.5 only if time remains before the freeze | — |
-| 11 Ready for launch | all, built last | — |
+| 11 Ready for launch | 11.5–11.7, built last; 11.1–11.4 cut (`sprint-change-proposal-2026-12-14.md`) | — |
 
 - **T1:** AI task suggestions (FR6) and Proposed Tasks from questionnaire gaps.
 - **T2:** Accept step and 48-hour rule, Problem flag, Decision Tasks and obsolete-marking, and guest allergies, food and hotel with consent and automatic deletion after 15 days (Stories 7.4, 7.9).
@@ -3710,6 +3710,8 @@ The product runs in production with its own environment, secrets and email provi
 
 ### Story 11.1: Production environment and secrets
 
+**Tier:** Cut from this submission — see `sprint-change-proposal-2026-12-14.md`.
+
 As the owner of the project,
 I want a real production environment with its own secrets,
 So that the app can run for real, not just locally and in CI.
@@ -3741,6 +3743,8 @@ So that the app can run for real, not just locally and in CI.
 
 ### Story 11.2: CI deploy pipeline to production
 
+**Tier:** Cut from this submission — see `sprint-change-proposal-2026-12-14.md`.
+
 As the owner of the project,
 I want `main` to be the only path to the cloud database,
 So that nobody, including me, can change production schema by hand.
@@ -3771,6 +3775,8 @@ So that nobody, including me, can change production schema by hand.
 
 ### Story 11.3: Backup routine and demo-project keep-alive
 
+**Tier:** Cut from this submission — see `sprint-change-proposal-2026-12-14.md`.
+
 As the owner of the project,
 I want a backup and a reason the demo project is never found paused on grading day,
 So that a Supabase free-plan quirk cannot cost the grade.
@@ -3792,6 +3798,8 @@ So that a Supabase free-plan quirk cannot cost the grade.
 **And** because a dump is a full copy, a guest's data deleted by Story 7.8 or the Story 7.9 retention job can still sit inside an older dump after the live row is gone; this is accepted and written down as a bounded exception, since the artifact's own finite retention caps how long it lasts, rather than something this story builds an eraser for.
 
 ### Story 11.4: Flagship scenario in production
+
+**Tier:** Cut from this submission — see `sprint-change-proposal-2026-12-14.md`.
 
 As the Organizer of the flagship Event,
 I want the 40th-birthday scenario seeded and proven in the real, deployed app,
@@ -3823,6 +3831,8 @@ So that SM-1 is shown working, not just asserted by a test.
 **Then** the Dashboard and Timeline's load time is recorded once in `docs/testplan.md`, with no target number invented here beyond "noticeably usable", because no NFR sets a stricter figure (Epic 5 carry-forward).
 
 ### Story 11.5: README for a stranger
+
+**Note (2026-12-14):** there is no production deployment, so the production fallback link does not apply.
 
 As someone who has never seen this project,
 I want to go from a fresh clone to a running app using only the README,
@@ -3872,6 +3882,8 @@ So that grading sees exactly what was verified and exactly what Core left out on
 **And** this story decides none of them itself; it only makes sure none was forgotten.
 
 ### Story 11.7: Launch check
+
+**Note (2026-12-14):** without production this is a local check: CI green on `main` and the three journeys walked against local Supabase.
 
 As the owner of the project,
 I want one final gate that everything above actually holds together,

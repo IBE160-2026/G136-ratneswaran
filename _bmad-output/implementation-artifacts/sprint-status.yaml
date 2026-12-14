@@ -158,13 +158,14 @@ development_status:
   epic-10-retrospective: optional
 
   epic-11: in-progress
+  # 11.1-11.4 cut (sprint-change-proposal-2026-12-14.md)
   11-1-production-environment-and-secrets: backlog
   11-2-ci-deploy-pipeline-to-production: backlog
   11-3-backup-routine-and-demo-project-keep-alive: backlog
   11-4-flagship-scenario-in-production: backlog
   11-5-readme-for-a-stranger: done
   11-6-manual-test-plan-and-the-shipped-vs-planned-record: in-progress
-  11-7-launch-check: backlog
+  11-7-launch-check: review
   epic-11-retrospective: optional
 
   # Core; built after Epic 7 Core and before Epic 11 (sprint-change-proposal-2026-11-23.md)

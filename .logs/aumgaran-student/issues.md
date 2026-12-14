@@ -88,3 +88,5 @@
 - [ ] 2026-12-14 [story-11-5](975-2026-12-14-21-02-00-story-11-5-readme.md) — produksjonslenke, skjermbilde av landingsside og dato i docs/testplan.md mangler
 - [ ] 2026-12-14 [story-11-6](974-2026-12-14-21-44-00-story-11-6-testplan.md) — manuelle sjekker i docs/testplan.md, «Min vurdering» i ki-logg og refleksjonsnotater gjenstår
 - [x] 2026-12-14 [story-11-6](974-2026-12-14-21-44-00-story-11-6-testplan.md) — 11.6-grenen mangler push og PR (løst 2026-12-14)
+- [x] 2026-12-14 [kutt-produksjon](973-2026-12-14-22-20-00-kutt-produksjon.md) — plan/drop-production mangler push og PR (løst 2026-12-14)
+- [ ] 2026-12-14 [kutt-produksjon](973-2026-12-14-22-20-00-kutt-produksjon.md) — RSVP-bekreftelsen lover e-post appen ikke sender; Playwright ustabil parallelt

@@ -4,7 +4,7 @@ Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten
 
 Arrangly er en webapp for å planlegge arrangementer som bryllup og fester. Arrangøren får oppgaver fordelt på roller, et dashbord, en tidslinje og en gjesteliste med påmelding (RSVP). Hjelperne inviteres inn i hver sin rolle og ser det rollen gir tilgang til.
 
-**Appen kjører lokalt.** Den er ikke satt i produksjon, så det finnes ingen nettadresse å prøve den på.
+**Appen kjører lokalt.** Produksjonssetting er [kuttet med vilje](#kuttet-med-vilje), så det finnes ingen nettadresse å prøve den på.
 
 ![Dashbordet til arrangøren](docs/images/dashboard.png)
 
@@ -95,7 +95,10 @@ Planen deler omfanget i Core og fire Target-trinn ([epics.md](_bmad-output/plann
 - Beslutningsoppgaver (Story 4.10–4.12), allergi, mat og hotell, og automatisk sletting (Story 7.4, 7.9) (Target 2)
 - E-post fra appen, varsler, kunngjøringer, delt arrangementslenke og gjestekonto (Story 3.1–3.4, 7.2, 7.6, Epic 10, Target 3)
 - Gjesteforespørsler, landingsside og kjøreplan (Epic 8 og 9, Target 4)
-- Produksjonsmiljø, deploy og backup (Epic 11)
+
+### Kuttet med vilje
+
+Story 11.1–11.4 (produksjonsmiljø på Vercel og Supabase, deploy fra CI, backup og demodata i produksjon) var Core, men ble kuttet 2026-12-14: arbeidet de krevde før fristen ble vurdert som for stort i forhold til nytten. Dermed er suksesskriteriet SM-1 (en deployet app) ikke nådd. Se [endringsforslaget](_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-14.md).
 
 ## Kjente begrensninger
 
@@ -105,7 +108,7 @@ Planen deler omfanget i Core og fire Target-trinn ([epics.md](_bmad-output/plann
 
 ## Sjekker og tester
 
-Alle kjører mot lokal Supabase. Stopp `pnpm dev` før Playwright.
+Alle kjører mot lokal Supabase. Stopp `pnpm dev` før Playwright. Noen nettlesertester kan feile under last; kjør da `pnpm test:e2e --workers=1`.
 
 ```bash
 pnpm lint && pnpm format:check   # ESLint og Prettier
