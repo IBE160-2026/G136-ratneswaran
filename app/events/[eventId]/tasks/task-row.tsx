@@ -90,9 +90,11 @@ export function TaskRow({ eventId, task }: { eventId: string; task: ListedTask }
     <li>
       <Link
         href={`${eventPath(eventId)}/tasks/${task.id}`}
-        className={`min-h-touch hover:bg-muted flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-sm px-2 py-2 ${task.waitsFor ? "bg-status-blocked-row text-muted-foreground" : ""}`}
+        className={`min-h-row-min hover:bg-muted flex flex-wrap items-center gap-x-3 gap-y-1 rounded-sm px-2 py-2 ${task.waitsFor ? "bg-status-blocked-row text-muted-foreground" : ""}`}
       >
-        <span className={`${entry.tone} inline-flex items-center gap-1.5 text-subhead`}>
+        <span
+          className={`${entry.tone} order-2 ml-auto inline-flex items-center gap-1.5 text-subhead`}
+        >
           <StatusIcon aria-hidden strokeWidth={1.75} className="size-4 shrink-0" />
           {t(`status.${task.status}`)}
           {task.status === "waiting_external" && task.externalNote && (
@@ -102,8 +104,8 @@ export function TaskRow({ eventId, task }: { eventId: string; task: ListedTask }
             </span>
           )}
         </span>
-        <span className="min-w-0 break-words font-semibold">{task.title}</span>
-        <span className="text-subhead text-muted-foreground ml-auto">
+        <span className="order-1 min-w-0 break-words font-semibold">{task.title}</span>
+        <span className="text-subhead text-muted-foreground order-3 w-full">
           {task.roleName}
           {` · ${task.owner_user_id === null ? t("row.notDelegated") : t("row.delegatedTo", { name: task.ownerName ?? t("row.someone") })}`}
           {task.deadline && ` · ${t("row.due", { date: formatDeadline(task.deadline) })}`}
@@ -114,7 +116,7 @@ export function TaskRow({ eventId, task }: { eventId: string; task: ListedTask }
           task.blocks > 0 ||
           task.subtasks > 0 ||
           task.overdueDays !== null) && (
-          <span className="text-subhead text-muted-foreground flex w-full flex-wrap gap-x-4">
+          <span className="text-subhead text-muted-foreground order-4 flex w-full flex-wrap gap-x-4">
             {task.problemNote !== null && <ProblemFlag note={task.problemNote} />}
             {task.accepted !== null && (
               <AcceptedSignal accepted={task.accepted} staleDays={task.staleDays} />

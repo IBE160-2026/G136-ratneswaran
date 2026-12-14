@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { SectionCard } from "@/components/section-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { classifyDashboard } from "@/modules/tasks/dashboard";
 import { loadListed } from "./tasks/load-listed";
@@ -19,23 +20,23 @@ export async function NeedsYou({
   );
   const rows = new Map(listed.map((x) => [x.row.id, x.row]));
   return (
-    <section aria-labelledby="needs-you" className="flex max-w-2xl flex-col gap-2">
-      <h2 id="needs-you" className="text-title flex items-center gap-2">
-        {t("needsYou")}
-        <span className="bg-badge text-badge-foreground inline-flex min-w-6 items-center justify-center rounded-full px-2 text-sm font-semibold">
-          {needsYou.length}
-        </span>
-      </h2>
+    <SectionCard
+      id="needs-you"
+      title={t("needsYou")}
+      count={needsYou.length}
+      countClass="bg-status-decision text-status-decision-foreground"
+      className="max-w-2xl"
+    >
       {needsYou.length === 0 ? (
         <p className="text-muted-foreground">{t("needsYouEmpty")}</p>
       ) : (
-        <ul className="flex flex-col gap-1">
+        <ul className="divide-border flex flex-col divide-y">
           {needsYou.map((task) => (
             <TaskRow key={task.id} eventId={event.id} task={rows.get(task.id)!} />
           ))}
         </ul>
       )}
-    </section>
+    </SectionCard>
   );
 }
 
