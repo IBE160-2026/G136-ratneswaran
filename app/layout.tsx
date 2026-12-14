@@ -98,11 +98,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <main
               id="main"
               tabIndex={-1}
-              className={
-                claims
-                  ? "max-w-content relative mx-auto w-full min-w-0 pr-[calc(var(--gutter)+3rem)] pl-gutter lg:pr-gutter"
-                  : "px-gutter max-w-content mx-auto w-full min-w-0"
-              }
+              className="px-gutter max-w-content mx-auto w-full min-w-0"
             >
               {children}
               {claims && (

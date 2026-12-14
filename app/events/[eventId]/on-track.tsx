@@ -3,12 +3,14 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { SectionCard } from "@/components/section-card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { createClient } from "@/lib/supabase/server";
 import { eventPath } from "@/modules/events/list";
-import { summarizeRsvps } from "@/modules/guests/summary";
 import { classifyDashboard, summarizeRoles } from "@/modules/tasks/dashboard";
 import { RsvpPie, RsvpSwatch } from "./rsvp-pie";
+import { loadRsvp } from "./load-rsvp";
 import { loadListed } from "./tasks/load-listed";
+
+const share = (part: number, of: { done: number; open: number }) =>
+  `${(100 * part) / Math.max(of.done + of.open, 1)}%`;
 
 export async function OnTrack({
   event,
@@ -31,32 +33,11 @@ export async function OnTrack({
     isOrganizer: organizer,
     leadRoleIds,
   });
-  // Who may read RSVPs: the Organizer and a joined holder of the active Guests Role. Others get the
-  // questionnaire's expected count, never a figure from guest rows (which RLS would not return anyway).
-  const readsRsvps =
-    organizer || roles.some((r) => r.key === "guests" && r.active && memberRoleIds.includes(r.id));
-  let rsvp = null;
-  if (readsRsvps) {
-    // Answers only: no names and no "other needs" are read.
-    // shortcut: reads every guest in one query, up to the API's 1000-row limit; count on the server when lists outgrow that.
-    const result = await (
-      await createClient()
-    )
-      .from("guests")
-      .select("rsvps(attending, plus_one)")
-      .eq("event_id", event.id);
-    if (result.error) throw new Error("Could not load guests");
-    rsvp = summarizeRsvps(
-      result.data.map(({ rsvps }) => ({
-        attending: rsvps[0]?.attending ?? null,
-        plusOne: rsvps[0]?.plus_one ?? false,
-      })),
-    );
-  }
+  const rsvp = await loadRsvp(event, viewerId);
   const byId = new Map(roles.map((r) => [r.id, r]));
   const base = eventPath(event.id);
   return (
-    <SectionCard id="on-track" title={t("dashboard.onTrack")} className="max-w-2xl">
+    <SectionCard id="on-track" title={t("dashboard.onTrack")}>
       {summaries.length === 0 && (
         <p className="text-muted-foreground">{t("dashboard.onTrackEmpty")}</p>
       )}
@@ -96,6 +77,14 @@ export async function OnTrack({
                   <span>{t("dashboard.done", { count: s.done })}</span>
                   <span>{t("dashboard.open", { count: s.open })}</span>
                   <span>{t("dashboard.overdue", { count: s.overdue })}</span>
+                  {/* Decorative: the counts beside it say the same in words. */}
+                  <span
+                    aria-hidden
+                    className="bg-muted flex h-1.5 w-full overflow-hidden rounded-full"
+                  >
+                    <span className="bg-primary" style={{ width: share(s.done, s) }} />
+                    <span className="bg-status-overdue" style={{ width: share(s.overdue, s) }} />
+                  </span>
                 </Link>
               ) : (
                 <p className="text-subhead text-muted-foreground inline-flex items-center gap-1.5">
@@ -154,7 +143,7 @@ export async function OnTrack({
 
 export function OnTrackSkeleton() {
   return (
-    <div className="flex max-w-2xl flex-col gap-2">
+    <div className="flex flex-col gap-2">
       <Skeleton className="h-8 w-40" />
       <Skeleton className="h-24" />
       <Skeleton className="h-24" />

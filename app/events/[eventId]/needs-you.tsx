@@ -25,7 +25,6 @@ export async function NeedsYou({
       title={t("needsYou")}
       count={needsYou.length}
       countClass="bg-status-decision text-status-decision-foreground"
-      className="max-w-2xl"
     >
       {needsYou.length === 0 ? (
         <p className="text-muted-foreground">{t("needsYouEmpty")}</p>
@@ -43,7 +42,7 @@ export async function NeedsYou({
 // Same shape as the section: header row, then three task rows.
 export function NeedsYouSkeleton() {
   return (
-    <div className="flex max-w-2xl flex-col gap-2">
+    <div className="flex flex-col gap-2">
       <Skeleton className="h-8 w-40" />
       <Skeleton className="h-14" />
       <Skeleton className="h-14" />
