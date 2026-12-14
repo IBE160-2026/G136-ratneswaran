@@ -170,7 +170,7 @@ development_status:
   # Core; built after Epic 7 Core and before Epic 11 (sprint-change-proposal-2026-11-23.md)
   epic-12: in-progress
   12-1-shared-components-and-the-card: review
-  12-2-app-frame-auth-and-home: backlog
+  12-2-app-frame-auth-and-home: review
   12-3-dashboard-redesign: backlog
   12-4-task-page: backlog
   12-5-timeline-controls-phone-and-guest-screens: backlog

@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { forgotPassword } from "@/modules/auth/actions";
+import { buttonClass, inputClass } from "@/components/form";
 
 export function ForgotForm({ expired }: { expired: boolean }) {
   const t = useTranslations();
@@ -49,7 +50,7 @@ export function ForgotForm({ expired }: { expired: boolean }) {
           onChange={(event) => setEmail(event.target.value)}
           aria-invalid={fieldError ? true : undefined}
           aria-describedby={fieldError ? "email-error" : undefined}
-          className="min-h-touch border-input bg-background aria-[invalid=true]:border-destructive w-full rounded-lg border px-3"
+          className={inputClass}
         />
         {fieldError && (
           <p id="email-error" className="text-destructive">
@@ -57,11 +58,7 @@ export function ForgotForm({ expired }: { expired: boolean }) {
           </p>
         )}
       </div>
-      <button
-        type="submit"
-        disabled={pending}
-        className="bg-primary text-primary-foreground min-h-touch rounded-full px-6"
-      >
+      <button type="submit" disabled={pending} className={`${buttonClass} w-full`}>
         {t("auth.forgot.submit")}
       </button>
     </form>

@@ -590,3 +590,12 @@ Utgangspunktet fikk også én korrigering: issue-teksten var avkortet, så siste
 **Review:** Lint, typesjekk, Vitest og 31 Playwright-tester for Dashboard, Tasks og flaggskip besto uten endringer i testene. Ingen uavhengig KI-review er kjørt.
 **Min vurdering:** NIL
 **Spor:** branch `feat/12.1-shared-components-and-the-card`
+
+## 2026-12-14 — Story 12.2: app-ramme, innlogging og forside
+
+**Prompt:** «Kjør viseull polering», Story 12.2 fra epics.md.
+**KI foreslo:** Skillelinjer for topp, sidemeny og bunn, sentrert kort rundt de fire kontoskjemaene med pille-knapp i full bredde, og en ny forside med tittel, undertittel og handlinger (*All events* for innloggede).
+**Valg som må forklares:** «Arrangementsinnstillinger» er forkortet til «Innstillinger» i `nb.json` i stedet for å la ordet brytes. Forsiden lover ingenting som ikke finnes.
+**Review:** Lint, typesjekk og 34 Playwright-tester besto uten endringer i testene. Ingen uavhengig KI-review er kjørt.
+**Min vurdering:** NIL
+**Spor:** branch `feat/12.2-app-frame-auth-and-home`
