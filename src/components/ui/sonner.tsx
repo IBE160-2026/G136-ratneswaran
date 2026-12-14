@@ -14,6 +14,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
     <Sonner
       theme="system"
       className="toaster group"
+      // Phone: toasts stack above the Task page's sticky action bar (DESIGN.md Elevation).
+      mobileOffset={{ bottom: "6rem" }}
       icons={{
         success: <CircleCheckIcon className="size-4" />,
         info: <InfoIcon className="size-4" />,

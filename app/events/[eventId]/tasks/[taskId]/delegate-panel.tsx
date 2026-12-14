@@ -1,5 +1,6 @@
 "use client";
 
+import { cardClass } from "@/components/ui/card";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useTransition } from "react";
@@ -65,7 +66,7 @@ export function DelegatePanel({
   };
 
   return (
-    <section aria-labelledby="delegate-title" className="flex flex-col gap-3">
+    <section aria-labelledby="delegate-title" className={`${cardClass} flex flex-col gap-3`}>
       <h2 id="delegate-title" className="text-headline">
         {t("title")}
       </h2>
