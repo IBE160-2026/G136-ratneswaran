@@ -136,6 +136,7 @@ pnpm exec playwright install chromium && pnpm test:e2e   # Playwright, ca. 10 mi
 - [Design](_bmad-output/planning-artifacts/ux-designs/ux-Arrangly-2026-09-27/DESIGN.md) og [brukeropplevelse](_bmad-output/planning-artifacts/ux-designs/ux-Arrangly-2026-09-27/EXPERIENCE.md)
 - [Epics og stories](_bmad-output/planning-artifacts/epics.md)
 - [KI-logg](docs/ki-logg.md) og [refleksjonsnotater](docs/refleksjonsnotater.md)
+- [Testplan](docs/testplan.md)
 - [Sensorkriterier som krav](docs/sensor-criteria.md)
 - [Team](docs/team.md)
 
